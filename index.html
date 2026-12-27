@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تَكّة... ألعاب تفهمك</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0f131a;
+      color: #f4f6fa;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #181f2c;
+      border: 1px solid #2b3548;
+      border-radius: 18px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; color: #5ec2ff; }
+    .sub { margin: 0 0 24px; color: #aeb8c9; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #111620;
+      border: 1px solid #273142;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; font-size: 14px; color: #9aa6b8; }
+    .score { font-size: 26px; font-weight: bold; margin: 14px 0; color: #ffd166; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>تَكّة... ألعاب تفهمك</h1>
+    <p class="sub">نسخة تجريبية مرتبة على جهازك يا صفوق</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>لعبة النقرات</h3>
+        <p>اجمع أعلى رقم تقدر عليه</p>
+      </div>
+      <div class="card">
+        <h3>تحدي السرعة</h3>
+        <p>قريباً داخل الموقع</p>
+      </div>
+    </div>
+
+    <div class="score" id="score">النقاط: 0</div>
+    <button onclick="addPoint()">اضغط للعب</button>
+  </div>
+
+  <script>
+    let score = 0;
+    function addPoint() {
+      score++;
+      document.getElementById("score").textContent = "النقاط: " + score;
+    }
+  </script>
+</body>
+</html>
