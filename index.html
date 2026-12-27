@@ -1,38 +1,83 @@
-section id="game-launch" style="text-align:center; padding:32px; border-radius:16px; background:#141824; color:#fff; font-family:sans-serif;">
-  <h2>موعد نزول اللعبة</h2>
-  <div id="countdown" style="font-size:28px; font-weight:bold; margin:16px 0;">جاري الحساب...</div>
-  <a id="play-btn" href="#game-box" style="display:none; padding:12px 24px; background:#22c55e; color:#000; text-decoration:none; border-radius:10px; font-weight:bold;">العب الآن</a>
-</section>
-
-<div id="game-box" style="display:none; margin-top:20px; text-align:center;">
-  <!-- إذا عندك لعبة HTML5 أو رابط تضمين حطه هنا داخل iframe -->
-  <iframe src="" width="800" height="480" style="max-width:100%; border:0; border-radius:12px;" allowfullscreen></iframe>
-</div>
-
-<script>
-  // غيّر التاريخ والوقت هنا (سنة-شهر-يوم T ساعة:دقيقة:ثانية)
-  const targetDate = new Date("2026-12-31T20:00:00+03:00").getTime();
-
-  const countdownEl = document.getElementById("countdown");
-  const playBtn = document.getElementById("play-btn");
-  const gameBox = document.getElementById("game-box");
-
-  const timer = setInterval(() => {
-    const diff = targetDate - Date.now();
-
-    if (diff <= 0) {
-      clearInterval(timer);
-      countdownEl.textContent = "اللعبة متاحة الآن!";
-      playBtn.style.display = "inline-block";
-      gameBox.style.display = "block";
-      return;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ألعاب lxv46 — موعد النزول</title>
+  <meta name="description" content="موقع lxv46 للألعاب التفاعلية والعد التنازلي لإطلاق اللعبة." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b0f17;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      padding: 20px;
     }
+    #game-launch {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      padding: 32px;
+      border-radius: 16px;
+      background: #141824;
+    }
+    #countdown {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 18px 0;
+      direction: ltr;
+    }
+    #play-btn {
+      display: none;
+      padding: 12px 24px;
+      background: #22c55e;
+      color: #000;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    #game-box {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <section id="game-launch">
+    <h2>موعد نزول اللعبة</h2>
+    <div id="countdown">جاري الحساب...</div>
+    <a id="play-btn" href="#game-box">العب الآن</a>
 
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
+    <div id="game-box">
+      <iframe src="" width="800" height="480" style="max-width:100%; border:0; border-radius:12px;" allowfullscreen></iframe>
+    </div>
+  </section>
 
-    countdownEl.textContent = `${d}ي : ${h}س : ${m}د : ${s}ث`;
-  }, 1000);
-</script>
+  <script>
+    const targetDate = new Date("2026-12-31T20:00:00+03:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+    const playBtn = document.getElementById("play-btn");
+    const gameBox = document.getElementById("game-box");
+
+    const timer = setInterval(() => {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        clearInterval(timer);
+        countdownEl.textContent = "اللعبة متاحة الآن!";
+        playBtn.style.display = "inline-block";
+        gameBox.style.display = "block";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      countdownEl.textContent = `${d}ي : ${h}س : ${m}د : ${s}ث`;
+    }, 1000);
+  </script>
+</body>
+</html>
