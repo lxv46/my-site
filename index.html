@@ -3,81 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ألعاب lxv46 — موعد النزول</title>
-  <meta name="description" content="موقع lxv46 للألعاب التفاعلية والعد التنازلي لإطلاق اللعبة." />
-  <meta name="robots" content="index, follow" />
+  <title>ألعاب lxv46</title>
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0b0f17;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      padding: 20px;
-    }
-    #game-launch {
-      width: 100%;
-      max-width: 680px;
-      text-align: center;
-      padding: 32px;
-      border-radius: 16px;
-      background: #141824;
-    }
-    #countdown {
-      font-size: 32px;
-      font-weight: 700;
-      margin: 18px 0;
-      direction: ltr;
-    }
-    #play-btn {
-      display: none;
-      padding: 12px 24px;
-      background: #22c55e;
-      color: #000;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    #game-box {
-      display: none;
-      margin-top: 20px;
-    }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0b0f17; color:#fff; font-family:system-ui,sans-serif; padding:20px; }
+    .card { width:100%; max-width:680px; text-align:center; padding:32px; border-radius:16px; background:#141824; }
+    #countdown { font-size:32px; font-weight:700; margin:16px 0; direction:ltr; }
+    button { padding:12px 24px; border:0; border-radius:10px; font-weight:700; cursor:pointer; background:#22c55e; color:#000; }
+    #game-area { display:none; margin-top:24px; padding-top:20px; border-top:1px solid #2a3248; }
+    #target { width:90px; height:90px; border-radius:50%; background:#38bdf8; color:#000; font-weight:800; margin:16px auto; display:grid; place-items:center; user-select:none; }
   </style>
 </head>
 <body>
-  <section id="game-launch">
+  <div class="card">
     <h2>موعد نزول اللعبة</h2>
     <div id="countdown">جاري الحساب...</div>
-    <a id="play-btn" href="#game-box">العب الآن</a>
+    <button id="unlock-btn" onclick="openGame()">تجربة اللعبة الآن</button>
 
-    <div id="game-box">
-      <iframe src="" width="800" height="480" style="max-width:100%; border:0; border-radius:12px;" allowfullscreen></iframe>
+    <div id="game-area">
+      <h3>لعبة النقرات — اجمع أعلى سكور في 10 ثواني</h3>
+      <p>النقاط: <span id="score">0</span> | الوقت: <span id="time">10</span>ث</p>
+      <button id="start-btn" onclick="startGame()">ابدأ اللعب</button>
+      <div id="target" onclick="hit()">اضغطني</div>
     </div>
-  </section>
+  </div>
 
   <script>
     const targetDate = new Date("2026-12-31T20:00:00+03:00").getTime();
     const countdownEl = document.getElementById("countdown");
-    const playBtn = document.getElementById("play-btn");
-    const gameBox = document.getElementById("game-box");
+    const gameArea = document.getElementById("game-area");
 
     const timer = setInterval(() => {
       const diff = targetDate - Date.now();
       if (diff <= 0) {
         clearInterval(timer);
-        countdownEl.textContent = "اللعبة متاحة الآن!";
-        playBtn.style.display = "inline-block";
-        gameBox.style.display = "block";
+        countdownEl.textContent = "اللعبة نزلت!";
+        gameArea.style.display = "block";
         return;
       }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
       const s = Math.floor((diff / 1000) % 60);
       countdownEl.textContent = `${d}ي : ${h}س : ${m}د : ${s}ث`;
     }, 1000);
+
+    function openGame() { gameArea.style.display = "block"; }
+
+    let score = 0, timeLeft = 10, playing = false, loop;
+    function startGame() {
+      score = 0; timeLeft = 10; playing = true;
+      document.getElementById("score").textContent = score;
+      document.getElementById("time").textContent = timeLeft;
+      clearInterval(loop);
+      loop = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) { clearInterval(loop); playing = false; }
+      }, 1000);
+    }
+    function hit() {
+      if (!playing) return;
+      score++;
+      document.getElementById("score").textContent = score;
+      const t = document.getElementById("target");
+      t.style.transform = `translate(${Math.random()*120-60}px, ${Math.random()*40-20}px)`;
+    }
   </script>
 </body>
 </html>
